@@ -11,9 +11,9 @@ from pybosl2.shapes3d import Bosl2Solid
 MMU = "mmu"
 SINGLE = "single"
 
-class pmcExport(Project):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+class pmcExport:
+    def __init__(self, project: Project):
+        self.project = project
 
     def write_piece(
         self,
@@ -131,9 +131,13 @@ class pmcExport(Project):
                     out.append(written)
         return out
 
-    def _pmc_export(self, label: str, part: str, mode: str, solid: Bosl2Solid | None = None, inserts: list[Bosl2Solid] | None = None, size: tuple[float, float, float] | None = None, fingerprint: str = "", force: bool = False, geometry_check: bool = True) -> str | None:
+    def pmc_export(self, label: str) -> str | None:
         """Export one piece"""
         #return self.write_piece(label, part, mode, solid, inserts, size, fingerprint, force, geometry_check)
+        for builder in self.manifest.boxes:
+            if builder.label = label:
+                print self.project._build_box_solids(builder)
+                
         
 
     def _export_3mf(payload: Bosl2Solid | list[Bosl2Solid] | None, path: Path) -> bool:
